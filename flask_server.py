@@ -1,6 +1,7 @@
 from flask import Flask, request, jsonify
 from datetime import datetime
 import pyrebase
+import socket
 
 app = Flask(__name__)
 
@@ -31,7 +32,7 @@ def receive_data():
     status = data.get('status')
     device_id = data.get('fixed_id')
 
-    # 예쁜 포맷으로 로그 출력
+    #
     current_time = datetime.now().strftime('%H:%M:%S')
     print()
     print('[수신 시각: {}]'.format(current_time))
@@ -54,4 +55,4 @@ def receive_data():
     return jsonify({'status': 'success'}), 200
 
 if __name__ == '__main__':
-    app.run(host='127.0.0.1', port=5001, debug=True)
+    app.run(host='0.0.0.0', port=5001, debug=True)

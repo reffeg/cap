@@ -379,7 +379,7 @@ with tab1:
                     hovermode='x unified',
                     height=400
                 )
-                st.plotly_chart(fig1, use_container_width=True)
+                st.plotly_chart(fig1, width='stretch')
             
             with col2:
                 # 온도 변화
@@ -399,7 +399,7 @@ with tab1:
                     hovermode='x unified',
                     height=400
                 )
-                st.plotly_chart(fig2, use_container_width=True)
+                st.plotly_chart(fig2, width='stretch')
             
             # 인원/차량 분포 (파이 차트)
             col1, col2 = st.columns(2)
@@ -413,7 +413,7 @@ with tab1:
                     marker=dict(colors=['#2ecc71', '#3498db'])
                 )])
                 fig3.update_layout(title="총 감지 개수 분포", height=400)
-                st.plotly_chart(fig3, use_container_width=True)
+                st.plotly_chart(fig3, width='stretch')
             
             with col2:
                 # 평균값 표시
@@ -586,7 +586,7 @@ with tab3:
                 })
         
         df_history = pd.DataFrame(history_list)
-        st.dataframe(df_history, use_container_width=True)
+        st.dataframe(df_history, width='stretch')
 
 # 자동 새로고침
 st.markdown("---")
